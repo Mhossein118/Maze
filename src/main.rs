@@ -1,5 +1,5 @@
 mod structs;
-use structs::{Cell,Position,Direction,InputError};
+use structs::{Cell,Position,Direction,InputError,Queue};
 
 mod functions;
 use functions::{read_line_trimmed,read_maze};
@@ -15,6 +15,4 @@ fn main() {
     start = pos.0;
     end = pos.1;
 
-    println!("Start: {},{}", start.row,start.col);
-    println!("End: {},{}" ,end.row,end.col);
 }
