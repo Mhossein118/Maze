@@ -3,3 +3,9 @@ pub use readLine::read_line_trimmed;
 
 pub mod read_maze;
 pub use read_maze::read_maze;
+
+pub mod bfs;
+pub use bfs::BFS;
+
+pub mod neighbors;
+pub use neighbors::get_neighbors;
