@@ -9,3 +9,6 @@ pub use bfs::BFS;
 
 pub mod neighbors;
 pub use neighbors::get_neighbors;
+
+pub mod path;
+pub use path::path_to_move;

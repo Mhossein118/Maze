@@ -38,10 +38,12 @@ pub fn read_maze(size: i32, maze: &mut Vec<Vec<Cell>>) -> (Position, Position) {
     
     if let None = start {
         println!("Start cell not defined, please try again.");
+        maze.clear();
         return read_maze(size, maze);
     }
     if let None = end {
         println!("End cell not defined, please try again.");
+        maze.clear();
         return read_maze(size, maze);
     }
     (start.unwrap(), end.unwrap())
