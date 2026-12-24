@@ -12,3 +12,6 @@ pub use neighbors::get_neighbors;
 
 pub mod path;
 pub use path::path_to_move;
+
+pub mod print_result;
+pub use print_result::print_result;

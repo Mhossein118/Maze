@@ -4,7 +4,7 @@ use std::arch::x86_64;
 use structs::{Cell,Position,Direction,InputError,Queue};
 
 mod functions;
-use functions::{read_line_trimmed,read_maze,BFS,path_to_move};
+use functions::{read_line_trimmed,read_maze,BFS,path_to_move,print_result};
 
 
 fn main() {
@@ -21,15 +21,7 @@ fn main() {
     match BFS(&maze, start.clone(), end.clone()) {
         Some(p) => {
             (moves,path)= path_to_move(p,start,end);
-            println!("Moves count: {}", moves.len());
-            
-            print!("Moves: ");
-            for x in moves {print!("{} ", x);}
-            
-            print!("\nPath: ");
-            for x in path {
-                print!("{}" ,x)
-            }
+            print_result(&moves, &path);
         }
         None => println!("No path found")
     }
