@@ -15,6 +15,7 @@ pub fn read_maze(size: i32, maze: &mut Vec<Vec<Cell>>) -> (Position, Position) {
             Ok(r) => row = r,
             Err(InputError::InvalidChar) => {println!("Invalid character entered, please try again."); continue;}
             Err(InputError::WrongLength) => {println!("Invalid length entered, please try again."); continue;}
+            _=> continue,
         }
 
         for (col,cell) in row.iter().enumerate()  {

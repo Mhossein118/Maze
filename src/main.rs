@@ -1,19 +1,33 @@
 mod structs;
-use std::arch::x86_64;
 
-use structs::{Cell,Position,Direction,InputError,Queue};
+use structs::{Cell,Position,Direction};
 
 mod functions;
-use functions::{read_line_trimmed,read_maze,BFS,path_to_move,print_result,ask_again};
+use functions::{read_line_trimmed,read_maze,BFS,path_to_move,print_result,ask_again,read_size};
+
+use crate::structs::InputError;
 
 
 fn main() {
-    let SIZE = 7;
+    let mut SIZE:i32;
 
     loop {
+        println!("Enter the size of the maze(5-12): ");
+        loop {
+            match read_size() {
+                Err(e) => match e {
+                    InputError::NotNumber => println!("Please enter a number"),
+                    InputError::OutOfRange => println!("Please enter a number between 5 and 12"),
+                    _=>()
+                }Ok(n) => {SIZE = n;
+                    break;}
+            }    
+        }
+
+
         let mut maze: Vec<Vec<Cell>> = Vec::new();
-        let mut moves: Vec<Direction>;
-        let mut path: Vec<Position>;
+        let moves: Vec<Direction>;
+        let path: Vec<Position>;
         let start: Position;
         let end: Position;
         let pos = read_maze(SIZE, &mut maze);

@@ -18,3 +18,6 @@ pub use print_result::print_result;
 
 pub mod ask_again;
 pub use ask_again::ask_again;
+
+pub mod read_size;
+pub use read_size::read_size;
