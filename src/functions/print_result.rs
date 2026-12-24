@@ -10,4 +10,5 @@ pub fn print_result(directions: &Vec<Direction>, cells: &Vec<Position>){
     for x in cells {
         print!("{}" ,x)
     }
+    println!();
 }
